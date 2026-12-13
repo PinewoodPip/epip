@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="The features of Epip are built on top of a lot of trial-and-error research and work on client-side scripting and UI modding. To ease development and future maintenance, the codebase is split into numerous core libraries and modular-ish end-user features, with an open-closed-aware &amp; event-driven design that aims to make it easy to build new client &amp; UI features, extend and/or modify existing ones, even from outside Epip.">
+        <meta name="description" content="The features of Epip are built on top of a lot of trial-and-error research and work on client-side scripting and UI modding.">
       
       
       
@@ -19,8 +19,11 @@
         <link rel="next" href="../Documentation/Terminology/">
       
       
+        
+      
+      
       <link rel="icon" href="../img/epiparty.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.5.29">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
     
     
       
@@ -28,7 +31,7 @@
       
     
     
-      <link rel="stylesheet" href="../assets/stylesheets/main.76a95c52.min.css">
+      <link rel="stylesheet" href="../assets/stylesheets/main.57a0d79d.min.css">
       
       
 
@@ -49,7 +52,7 @@
     
       <link rel="stylesheet" href="../css/extra.css">
     
-    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
   
@@ -58,12 +61,11 @@
   
   
 
-<script id="__analytics">function __md_analytics(){function n(){dataLayer.push(arguments)}window.dataLayer=window.dataLayer||[],n("js",new Date),n("config","G-K2XG4QX6F3"),document.addEventListener("DOMContentLoaded",function(){document.forms.search&&document.forms.search.query.addEventListener("blur",function(){this.value&&n("event","search",{search_term:this.value})}),document$.subscribe(function(){var a=document.forms.feedback;if(void 0!==a)for(var e of a.querySelectorAll("[type=submit]"))e.addEventListener("click",function(e){e.preventDefault();var t=document.location.pathname,e=this.getAttribute("data-md-value");n("event","feedback",{page:t,data:e}),a.firstElementChild.disabled=!0;e=a.querySelector(".md-feedback__note [data-md-value='"+e+"']");e&&(e.hidden=!1)}),a.hidden=!1}),location$.subscribe(function(e){n("config","G-K2XG4QX6F3",{page_path:e.pathname})})});var e=document.createElement("script");e.async=!0,e.src="https://www.googletagmanager.com/gtag/js?id=G-K2XG4QX6F3",document.getElementById("__analytics").insertAdjacentElement("afterEnd",e)}</script>
+<script id="__analytics">function __md_analytics(){function e(){dataLayer.push(arguments)}window.dataLayer=window.dataLayer||[],e("js",new Date),e("config","G-K2XG4QX6F3"),document.addEventListener("DOMContentLoaded",(function(){document.forms.search&&document.forms.search.query.addEventListener("blur",(function(){this.value&&e("event","search",{search_term:this.value})}));document$.subscribe((function(){var t=document.forms.feedback;if(void 0!==t)for(var a of t.querySelectorAll("[type=submit]"))a.addEventListener("click",(function(a){a.preventDefault();var n=document.location.pathname,d=this.getAttribute("data-md-value");e("event","feedback",{page:n,data:d}),t.firstElementChild.disabled=!0;var r=t.querySelector(".md-feedback__note [data-md-value='"+d+"']");r&&(r.hidden=!1)})),t.hidden=!1})),location$.subscribe((function(t){e("config","G-K2XG4QX6F3",{page_path:t.pathname})}))}));var t=document.createElement("script");t.async=!0,t.src="https://www.googletagmanager.com/gtag/js?id=G-K2XG4QX6F3",document.getElementById("__analytics").insertAdjacentElement("afterEnd",t)}</script>
   
     <script>"undefined"!=typeof __md_analytics&&__md_analytics()</script>
   
 
-    
     
     
   </head>
@@ -101,7 +103,7 @@
     </a>
     <label class="md-header__button md-icon" for="__drawer">
       
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3V6m0 5h18v2H3v-2m0 5h18v2H3v-2Z"/></svg>
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
     </label>
     <div class="md-header__title" data-md-component="header-title">
       <div class="md-header__ellipsis">
@@ -121,30 +123,32 @@
     </div>
     
     
-      <script>var media,input,key,value,palette=__md_get("__palette");if(palette&&palette.color){"(prefers-color-scheme)"===palette.color.media&&(media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']"),palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent"));for([key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
     
     
     
-      <label class="md-header__button md-icon" for="__search">
-        
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.516 6.516 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5Z"/></svg>
-      </label>
-      <div class="md-search" data-md-component="search" role="dialog">
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
   <label class="md-search__overlay" for="__search"></label>
   <div class="md-search__inner" role="search">
     <form class="md-search__form" name="search">
       <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
       <label class="md-search__icon md-icon" for="__search">
         
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.516 6.516 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5Z"/></svg>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
         
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11h12Z"/></svg>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
       </label>
       <nav class="md-search__options" aria-label="Search">
         
         <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
           
-          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12 19 6.41Z"/></svg>
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
         </button>
       </nav>
       
@@ -161,13 +165,14 @@
     </div>
   </div>
 </div>
+      
     
     
       <div class="md-header__source">
         <a href="https://github.com/pinewoodpip/epipencounters/" title="Go to repository" class="md-source" data-md-component="source">
   <div class="md-source__icon md-icon">
     
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 6.5.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc.--><path d="M439.55 236.05 244 40.45a28.87 28.87 0 0 0-40.81 0l-40.66 40.63 51.52 51.52c27.06-9.14 52.68 16.77 43.39 43.68l49.66 49.66c34.23-11.8 61.18 31 35.47 56.69-26.49 26.49-70.21-2.87-56-37.34L240.22 199v121.85c25.3 12.54 22.26 41.85 9.08 55a34.34 34.34 0 0 1-48.55 0c-17.57-17.6-11.07-46.91 11.25-56v-123c-20.8-8.51-24.6-30.74-18.64-45L142.57 101 8.45 235.14a28.86 28.86 0 0 0 0 40.81l195.61 195.6a28.86 28.86 0 0 0 40.8 0l194.69-194.69a28.86 28.86 0 0 0 0-40.81z"/></svg>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
   </div>
   <div class="md-source__repository">
     GitHub
@@ -212,7 +217,7 @@
       <a href="https://github.com/pinewoodpip/epipencounters/" title="Go to repository" class="md-source" data-md-component="source">
   <div class="md-source__icon md-icon">
     
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 6.5.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc.--><path d="M439.55 236.05 244 40.45a28.87 28.87 0 0 0-40.81 0l-40.66 40.63 51.52 51.52c27.06-9.14 52.68 16.77 43.39 43.68l49.66 49.66c34.23-11.8 61.18 31 35.47 56.69-26.49 26.49-70.21-2.87-56-37.34L240.22 199v121.85c25.3 12.54 22.26 41.85 9.08 55a34.34 34.34 0 0 1-48.55 0c-17.57-17.6-11.07-46.91 11.25-56v-123c-20.8-8.51-24.6-30.74-18.64-45L142.57 101 8.45 235.14a28.86 28.86 0 0 0 0 40.81l195.61 195.6a28.86 28.86 0 0 0 40.8 0l194.69-194.69a28.86 28.86 0 0 0 0-40.81z"/></svg>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
   </div>
   <div class="md-source__repository">
     GitHub
@@ -232,9 +237,16 @@
       <a href=".." class="md-nav__link">
         
   
+  
   <span class="md-ellipsis">
+    
+  
     Home
+  
+
+    
   </span>
+  
   
 
       </a>
@@ -252,9 +264,16 @@
       <a href="../patchnotes/" class="md-nav__link">
         
   
+  
   <span class="md-ellipsis">
+    
+  
     Patch Notes
+  
+
+    
   </span>
+  
   
 
       </a>
@@ -272,9 +291,16 @@
       <a href="../Info/faq/" class="md-nav__link">
         
   
+  
   <span class="md-ellipsis">
+    
+  
     FAQ
+  
+
+    
   </span>
+  
   
 
       </a>
@@ -292,6 +318,7 @@
     
     
     
+    
     <li class="md-nav__item md-nav__item--nested">
       
         
@@ -302,9 +329,16 @@
           <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
             
   
+  
   <span class="md-ellipsis">
+    
+  
     Major Features
+  
+
+    
   </span>
+  
   
 
             <span class="md-nav__icon md-icon"></span>
@@ -313,7 +347,11 @@
         <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
           <label class="md-nav__title" for="__nav_4">
             <span class="md-nav__icon md-icon"></span>
-            Major Features
+            
+  
+    Major Features
+  
+
           </label>
           <ul class="md-nav__list" data-md-scrollfix>
             
@@ -327,9 +365,16 @@
       <a href="../Features/UI/" class="md-nav__link">
         
   
+  
   <span class="md-ellipsis">
+    
+  
     General UI Improvements
+  
+
+    
   </span>
+  
   
 
       </a>
@@ -348,9 +393,16 @@
       <a href="../Features/Hotbar/" class="md-nav__link">
         
   
+  
   <span class="md-ellipsis">
+    
+  
     Hotbar
+  
+
+    
   </span>
+  
   
 
       </a>
@@ -369,9 +421,16 @@
       <a href="../Features/Vanity/" class="md-nav__link">
         
   
+  
   <span class="md-ellipsis">
+    
+  
     Vanity
+  
+
+    
   </span>
+  
   
 
       </a>
@@ -390,9 +449,16 @@
       <a href="../Features/InventoryMultiSelect/" class="md-nav__link">
         
   
+  
   <span class="md-ellipsis">
+    
+  
     Inventory Multi-Select
+  
+
+    
   </span>
+  
   
 
       </a>
@@ -411,9 +477,16 @@
       <a href="../Features/QuickLoot/" class="md-nav__link">
         
   
+  
   <span class="md-ellipsis">
+    
+  
     Quick Loot
+  
+
+    
   </span>
+  
   
 
       </a>
@@ -432,9 +505,16 @@
       <a href="../Features/QuickFind/" class="md-nav__link">
         
   
+  
   <span class="md-ellipsis">
+    
+  
     Quick Find
+  
+
+    
   </span>
+  
   
 
       </a>
@@ -453,9 +533,16 @@
       <a href="../Features/HotbarGroups/" class="md-nav__link">
         
   
+  
   <span class="md-ellipsis">
+    
+  
     Hotbar Groups
+  
+
+    
   </span>
+  
   
 
       </a>
@@ -474,9 +561,16 @@
       <a href="../Features/SettingsMenu/" class="md-nav__link">
         
   
+  
   <span class="md-ellipsis">
+    
+  
     Settings Menu
+  
+
+    
   </span>
+  
   
 
       </a>
@@ -495,9 +589,16 @@
       <a href="../Features/AnimationCancelling/" class="md-nav__link">
         
   
+  
   <span class="md-ellipsis">
+    
+  
     Animation Cancelling
+  
+
+    
   </span>
+  
   
 
       </a>
@@ -516,9 +617,16 @@
       <a href="../Features/EpicEncountersQoL/" class="md-nav__link">
         
   
+  
   <span class="md-ellipsis">
+    
+  
     Epic Encounters QoL
+  
+
+    
   </span>
+  
   
 
       </a>
@@ -537,9 +645,16 @@
       <a href="../Features/Camera/" class="md-nav__link">
         
   
+  
   <span class="md-ellipsis">
+    
+  
     Camera
+  
+
+    
   </span>
+  
   
 
       </a>
@@ -558,9 +673,16 @@
       <a href="../Features/TooltipAdjustments/" class="md-nav__link">
         
   
+  
   <span class="md-ellipsis">
+    
+  
     Tooltip Adjustments
+  
+
+    
   </span>
+  
   
 
       </a>
@@ -579,9 +701,16 @@
       <a href="../Features/Bedazzled/" class="md-nav__link">
         
   
+  
   <span class="md-ellipsis">
+    
+  
     Bedazzled
+  
+
+    
   </span>
+  
   
 
       </a>
@@ -600,9 +729,16 @@
       <a href="../Features/Codex/" class="md-nav__link">
         
   
+  
   <span class="md-ellipsis">
+    
+  
     Codex
+  
+
+    
   </span>
+  
   
 
       </a>
@@ -621,9 +757,16 @@
       <a href="../Features/VanillaFixes/" class="md-nav__link">
         
   
+  
   <span class="md-ellipsis">
+    
+  
     Vanilla Fixes
+  
+
+    
   </span>
+  
   
 
       </a>
@@ -642,9 +785,16 @@
       <a href="../Features/ControllerSupport/" class="md-nav__link">
         
   
+  
   <span class="md-ellipsis">
+    
+  
     Controller Support
+  
+
+    
   </span>
+  
   
 
       </a>
@@ -663,9 +813,16 @@
       <a href="../Features/RadialMenus/" class="md-nav__link">
         
   
+  
   <span class="md-ellipsis">
+    
+  
     Radial Menus
+  
+
+    
   </span>
+  
   
 
       </a>
@@ -684,9 +841,16 @@
       <a href="../Features/MiscellaneousQoL/" class="md-nav__link">
         
   
+  
   <span class="md-ellipsis">
+    
+  
     Miscellaneous QoL
+  
+
+    
   </span>
+  
   
 
       </a>
@@ -705,9 +869,16 @@
       <a href="../Features/CustomScripts/" class="md-nav__link">
         
   
+  
   <span class="md-ellipsis">
+    
+  
     Custom Scripts
+  
+
+    
   </span>
+  
   
 
       </a>
@@ -735,6 +906,7 @@
     
     
     
+    
     <li class="md-nav__item md-nav__item--active md-nav__item--nested">
       
         
@@ -745,9 +917,16 @@
           <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
             
   
+  
   <span class="md-ellipsis">
+    
+  
     Technical Documentation
+  
+
+    
   </span>
+  
   
 
             <span class="md-nav__icon md-icon"></span>
@@ -756,7 +935,11 @@
         <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="true">
           <label class="md-nav__title" for="__nav_5">
             <span class="md-nav__icon md-icon"></span>
-            Technical Documentation
+            
+  
+    Technical Documentation
+  
+
           </label>
           <ul class="md-nav__list" data-md-scrollfix>
             
@@ -779,9 +962,16 @@
         <label class="md-nav__link md-nav__link--active" for="__toc">
           
   
+  
   <span class="md-ellipsis">
+    
+  
     Introduction
+  
+
+    
   </span>
+  
   
 
           <span class="md-nav__icon md-icon"></span>
@@ -790,9 +980,16 @@
       <a href="./" class="md-nav__link md-nav__link--active">
         
   
+  
   <span class="md-ellipsis">
+    
+  
     Introduction
+  
+
+    
   </span>
+  
   
 
       </a>
@@ -815,7 +1012,9 @@
         <li class="md-nav__item">
   <a href="#introduction" class="md-nav__link">
     <span class="md-ellipsis">
-      Introduction
+      
+        Introduction
+      
     </span>
   </a>
   
@@ -825,7 +1024,9 @@
           <li class="md-nav__item">
   <a href="#aliases" class="md-nav__link">
     <span class="md-ellipsis">
-      Aliases
+      
+        Aliases
+      
     </span>
   </a>
   
@@ -855,9 +1056,16 @@
       <a href="../Documentation/Terminology/" class="md-nav__link">
         
   
+  
   <span class="md-ellipsis">
+    
+  
     Terminology
+  
+
+    
   </span>
+  
   
 
       </a>
@@ -873,12 +1081,19 @@
   
   
     <li class="md-nav__item">
-      <a href="../Documentation/Feature/" class="md-nav__link">
+      <a href="../Documentation/Feature.md" class="md-nav__link">
         
   
+  
   <span class="md-ellipsis">
+    
+  
     Feature Development
+  
+
+    
   </span>
+  
   
 
       </a>
@@ -897,9 +1112,16 @@
       <a href="../Documentation/Global%20Tables/Epip/" class="md-nav__link">
         
   
+  
   <span class="md-ellipsis">
+    
+  
     Important Tables
+  
+
+    
   </span>
+  
   
 
       </a>
@@ -918,6 +1140,7 @@
     
     
     
+    
     <li class="md-nav__item md-nav__item--nested">
       
         
@@ -928,9 +1151,16 @@
           <label class="md-nav__link" for="__nav_5_5" id="__nav_5_5_label" tabindex="0">
             
   
+  
   <span class="md-ellipsis">
+    
+  
     Client
+  
+
+    
   </span>
+  
   
 
             <span class="md-nav__icon md-icon"></span>
@@ -939,7 +1169,11 @@
         <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_5_label" aria-expanded="false">
           <label class="md-nav__title" for="__nav_5_5">
             <span class="md-nav__icon md-icon"></span>
-            Client
+            
+  
+    Client
+  
+
           </label>
           <ul class="md-nav__list" data-md-scrollfix>
             
@@ -953,9 +1187,16 @@
       <a href="../Documentation/Client/Pointer/" class="md-nav__link">
         
   
+  
   <span class="md-ellipsis">
+    
+  
     Pointer
+  
+
+    
   </span>
+  
   
 
       </a>
@@ -982,6 +1223,7 @@
     
     
     
+    
     <li class="md-nav__item md-nav__item--nested">
       
         
@@ -992,9 +1234,16 @@
           <label class="md-nav__link" for="__nav_5_6" id="__nav_5_6_label" tabindex="0">
             
   
+  
   <span class="md-ellipsis">
+    
+  
     Generic UI
+  
+
+    
   </span>
+  
   
 
             <span class="md-nav__icon md-icon"></span>
@@ -1003,7 +1252,11 @@
         <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_6_label" aria-expanded="false">
           <label class="md-nav__title" for="__nav_5_6">
             <span class="md-nav__icon md-icon"></span>
-            Generic UI
+            
+  
+    Generic UI
+  
+
           </label>
           <ul class="md-nav__list" data-md-scrollfix>
             
@@ -1017,9 +1270,16 @@
       <a href="../Documentation/Client/UI/Generic/Introduction/" class="md-nav__link">
         
   
+  
   <span class="md-ellipsis">
+    
+  
     Introduction
+  
+
+    
   </span>
+  
   
 
       </a>
@@ -1038,9 +1298,16 @@
       <a href="../Documentation/Client/UI/Generic/Elements/Element/" class="md-nav__link">
         
   
+  
   <span class="md-ellipsis">
+    
+  
     Element
+  
+
+    
   </span>
+  
   
 
       </a>
@@ -1059,9 +1326,16 @@
       <a href="../Documentation/Client/UI/Generic/Elements/Button/" class="md-nav__link">
         
   
+  
   <span class="md-ellipsis">
+    
+  
     Button
+  
+
+    
   </span>
+  
   
 
       </a>
@@ -1080,9 +1354,16 @@
       <a href="../Documentation/Client/UI/Generic/Elements/Color/" class="md-nav__link">
         
   
+  
   <span class="md-ellipsis">
+    
+  
     Color
+  
+
+    
   </span>
+  
   
 
       </a>
@@ -1101,9 +1382,16 @@
       <a href="../Documentation/Client/UI/Generic/Elements/ComboBox/" class="md-nav__link">
         
   
+  
   <span class="md-ellipsis">
+    
+  
     ComboBox
+  
+
+    
   </span>
+  
   
 
       </a>
@@ -1126,6 +1414,7 @@
   
   
   
+    
     
     
     
@@ -1140,9 +1429,16 @@
           <label class="md-nav__link" for="__nav_5_7" id="__nav_5_7_label" tabindex="0">
             
   
+  
   <span class="md-ellipsis">
+    
+  
     Generic Prefabs
+  
+
+    
   </span>
+  
   
 
             <span class="md-nav__icon md-icon"></span>
@@ -1151,7 +1447,11 @@
         <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_7_label" aria-expanded="false">
           <label class="md-nav__title" for="__nav_5_7">
             <span class="md-nav__icon md-icon"></span>
-            Generic Prefabs
+            
+  
+    Generic Prefabs
+  
+
           </label>
           <ul class="md-nav__list" data-md-scrollfix>
             
@@ -1165,9 +1465,16 @@
       <a href="../Documentation/Client/UI/Generic/Prefabs/Button/" class="md-nav__link">
         
   
+  
   <span class="md-ellipsis">
+    
+  
     Button
+  
+
+    
   </span>
+  
   
 
       </a>
@@ -1194,6 +1501,7 @@
     
     
     
+    
     <li class="md-nav__item md-nav__item--nested">
       
         
@@ -1204,9 +1512,16 @@
           <label class="md-nav__link" for="__nav_5_8" id="__nav_5_8_label" tabindex="0">
             
   
+  
   <span class="md-ellipsis">
+    
+  
     Utilities
+  
+
+    
   </span>
+  
   
 
             <span class="md-nav__icon md-icon"></span>
@@ -1215,7 +1530,11 @@
         <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_8_label" aria-expanded="false">
           <label class="md-nav__title" for="__nav_5_8">
             <span class="md-nav__icon md-icon"></span>
-            Utilities
+            
+  
+    Utilities
+  
+
           </label>
           <ul class="md-nav__list" data-md-scrollfix>
             
@@ -1229,9 +1548,16 @@
       <a href="../Documentation/Utilities/Artifact/" class="md-nav__link">
         
   
+  
   <span class="md-ellipsis">
+    
+  
     Artifact
+  
+
+    
   </span>
+  
   
 
       </a>
@@ -1250,9 +1576,16 @@
       <a href="../Documentation/Utilities/Character/" class="md-nav__link">
         
   
+  
   <span class="md-ellipsis">
+    
+  
     Character
+  
+
+    
   </span>
+  
   
 
       </a>
@@ -1271,9 +1604,16 @@
       <a href="../Documentation/Utilities/Color/" class="md-nav__link">
         
   
+  
   <span class="md-ellipsis">
+    
+  
     Color
+  
+
+    
   </span>
+  
   
 
       </a>
@@ -1292,9 +1632,16 @@
       <a href="../Documentation/Utilities/Combat/" class="md-nav__link">
         
   
+  
   <span class="md-ellipsis">
+    
+  
     Combat
+  
+
+    
   </span>
+  
   
 
       </a>
@@ -1313,9 +1660,16 @@
       <a href="../Documentation/Utilities/GameState/" class="md-nav__link">
         
   
+  
   <span class="md-ellipsis">
+    
+  
     GameState
+  
+
+    
   </span>
+  
   
 
       </a>
@@ -1334,9 +1688,16 @@
       <a href="../Documentation/Utilities/Item/" class="md-nav__link">
         
   
+  
   <span class="md-ellipsis">
+    
+  
     Item
+  
+
+    
   </span>
+  
   
 
       </a>
@@ -1355,9 +1716,16 @@
       <a href="../Documentation/Utilities/Mod/" class="md-nav__link">
         
   
+  
   <span class="md-ellipsis">
+    
+  
     Mod
+  
+
+    
   </span>
+  
   
 
       </a>
@@ -1376,9 +1744,16 @@
       <a href="../Documentation/Utilities/Net/" class="md-nav__link">
         
   
+  
   <span class="md-ellipsis">
+    
+  
     Net
+  
+
+    
   </span>
+  
   
 
       </a>
@@ -1397,9 +1772,16 @@
       <a href="../Documentation/Utilities/Timer/" class="md-nav__link">
         
   
+  
   <span class="md-ellipsis">
+    
+  
     Timer
+  
+
+    
   </span>
+  
   
 
       </a>
@@ -1418,9 +1800,16 @@
       <a href="../Documentation/Utilities/Text/" class="md-nav__link">
         
   
+  
   <span class="md-ellipsis">
+    
+  
     Text
+  
+
+    
   </span>
+  
   
 
       </a>
@@ -1439,9 +1828,16 @@
       <a href="../Documentation/Utilities/Vector/" class="md-nav__link">
         
   
+  
   <span class="md-ellipsis">
+    
+  
     Vector
+  
+
+    
   </span>
+  
   
 
       </a>
@@ -1460,9 +1856,16 @@
       <a href="../Documentation/Utilities/OOP/" class="md-nav__link">
         
   
+  
   <span class="md-ellipsis">
+    
+  
     OOP
+  
+
+    
   </span>
+  
   
 
       </a>
@@ -1481,9 +1884,16 @@
       <a href="../Documentation/Utilities/Library/" class="md-nav__link">
         
   
+  
   <span class="md-ellipsis">
+    
+  
     Library
+  
+
+    
   </span>
+  
   
 
       </a>
@@ -1502,9 +1912,16 @@
       <a href="../Documentation/Utilities/IO/" class="md-nav__link">
         
   
+  
   <span class="md-ellipsis">
+    
+  
     IO
+  
+
+    
   </span>
+  
   
 
       </a>
@@ -1523,9 +1940,16 @@
       <a href="../Documentation/Utilities/Coroutine/" class="md-nav__link">
         
   
+  
   <span class="md-ellipsis">
+    
+  
     Coroutine
+  
+
+    
   </span>
+  
   
 
       </a>
@@ -1544,9 +1968,16 @@
       <a href="../Documentation/Utilities/UserVars/" class="md-nav__link">
         
   
+  
   <span class="md-ellipsis">
+    
+  
     UserVars
+  
+
+    
   </span>
+  
   
 
       </a>
@@ -1565,9 +1996,16 @@
       <a href="../Documentation/Utilities/Texture/" class="md-nav__link">
         
   
+  
   <span class="md-ellipsis">
+    
+  
     Texture
+  
+
+    
   </span>
+  
   
 
       </a>
@@ -1586,9 +2024,16 @@
       <a href="../Documentation/Utilities/Pointer/" class="md-nav__link">
         
   
+  
   <span class="md-ellipsis">
+    
+  
     Pointer
+  
+
+    
   </span>
+  
   
 
       </a>
@@ -1618,6 +2063,7 @@
   
   
   
+    
     
     
     
@@ -1632,9 +2078,16 @@
           <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="0">
             
   
+  
   <span class="md-ellipsis">
+    
+  
     Development
+  
+
+    
   </span>
+  
   
 
             <span class="md-nav__icon md-icon"></span>
@@ -1643,7 +2096,11 @@
         <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
           <label class="md-nav__title" for="__nav_6">
             <span class="md-nav__icon md-icon"></span>
-            Development
+            
+  
+    Development
+  
+
           </label>
           <ul class="md-nav__list" data-md-scrollfix>
             
@@ -1653,6 +2110,7 @@
   
   
   
+    
     
     
     
@@ -1667,9 +2125,16 @@
           <label class="md-nav__link" for="__nav_6_1" id="__nav_6_1_label" tabindex="0">
             
   
+  
   <span class="md-ellipsis">
+    
+  
     Tutorials
+  
+
+    
   </span>
+  
   
 
             <span class="md-nav__icon md-icon"></span>
@@ -1678,7 +2143,11 @@
         <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_1_label" aria-expanded="false">
           <label class="md-nav__title" for="__nav_6_1">
             <span class="md-nav__icon md-icon"></span>
-            Tutorials
+            
+  
+    Tutorials
+  
+
           </label>
           <ul class="md-nav__list" data-md-scrollfix>
             
@@ -1692,9 +2161,16 @@
       <a href="../Tutorials/testing/" class="md-nav__link">
         
   
+  
   <span class="md-ellipsis">
+    
+  
     Testing
+  
+
+    
   </span>
+  
   
 
       </a>
@@ -1721,6 +2197,7 @@
     
     
     
+    
     <li class="md-nav__item md-nav__item--nested">
       
         
@@ -1731,9 +2208,16 @@
           <label class="md-nav__link" for="__nav_6_2" id="__nav_6_2_label" tabindex="0">
             
   
+  
   <span class="md-ellipsis">
+    
+  
     Maintenance
+  
+
+    
   </span>
+  
   
 
             <span class="md-nav__icon md-icon"></span>
@@ -1742,7 +2226,11 @@
         <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_2_label" aria-expanded="false">
           <label class="md-nav__title" for="__nav_6_2">
             <span class="md-nav__icon md-icon"></span>
-            Maintenance
+            
+  
+    Maintenance
+  
+
           </label>
           <ul class="md-nav__list" data-md-scrollfix>
             
@@ -1756,9 +2244,16 @@
       <a href="../Maintenance/" class="md-nav__link">
         
   
+  
   <span class="md-ellipsis">
+    
+  
     Index
+  
+
+    
   </span>
+  
   
 
       </a>
@@ -1777,9 +2272,16 @@
       <a href="../Maintenance/ProjectSetup/" class="md-nav__link">
         
   
+  
   <span class="md-ellipsis">
+    
+  
     Project Setup
+  
+
+    
   </span>
+  
   
 
       </a>
@@ -1798,9 +2300,16 @@
       <a href="../Maintenance/IDESetup/" class="md-nav__link">
         
   
+  
   <span class="md-ellipsis">
+    
+  
     IDE Setup
+  
+
+    
   </span>
+  
   
 
       </a>
@@ -1819,9 +2328,16 @@
       <a href="../Maintenance/localization/" class="md-nav__link">
         
   
+  
   <span class="md-ellipsis">
+    
+  
     Localization
+  
+
+    
   </span>
+  
   
 
       </a>
@@ -1840,9 +2356,16 @@
       <a href="../Maintenance/documentation/" class="md-nav__link">
         
   
+  
   <span class="md-ellipsis">
+    
+  
     Documentation
+  
+
+    
   </span>
+  
   
 
       </a>
@@ -1861,9 +2384,16 @@
       <a href="../Maintenance/keybinds/" class="md-nav__link">
         
   
+  
   <span class="md-ellipsis">
+    
+  
     Keybinds Reference
+  
+
+    
   </span>
+  
   
 
       </a>
@@ -1916,7 +2446,9 @@
         <li class="md-nav__item">
   <a href="#introduction" class="md-nav__link">
     <span class="md-ellipsis">
-      Introduction
+      
+        Introduction
+      
     </span>
   </a>
   
@@ -1926,7 +2458,9 @@
           <li class="md-nav__item">
   <a href="#aliases" class="md-nav__link">
     <span class="md-ellipsis">
-      Aliases
+      
+        Aliases
+      
     </span>
   </a>
   
@@ -1947,22 +2481,23 @@
           
           
             <div class="md-content" data-md-component="content">
+              
               <article class="md-content__inner md-typeset">
                 
                   
+
 
   
   
 
 
 <div><h1 id="documentation">Documentation<a class="headerlink" href="#documentation" title="Permanent link">¶</a></h1>
-<p>The features of Epip are built on top of a lot of trial-and-error research and work on client-side scripting and UI modding. To ease development and future maintenance, the codebase is split into numerous core libraries and modular-ish end-user features, with an open-closed-aware &amp; event-driven design that aims to make it easy to build new client &amp; UI features, extend and/or modify existing ones, even from outside Epip.</p>
-<p>These documentation pages include an overview of the project's structure and workflow, explaining the core libraries, APIs of individual features and how to make use of them - either for your own mods or for maintaining Epip itself.</p>
-<p>The ultimate goal is to make the mod easy for someone else to continue working on after/if I depart - Epic Encounters, the mod that inspired Epip, is an overhaul built to last and be tinkered with, and I would like to honor that in my own project.</p>
-<p>Since Epip has been in development for multiple years and was our first modding project, code standards and style has 
-There are still many features of the mod that remain to be rewritten to the new standards and methodology, or extended to provide functionality beyond what the current mod needs.</p>
-<p>Anything that is documented here is however considered stable and unlikely to change drastically - <strong>any changes to these calls/systems will be mentioned in future patch notes (in the "technical stuff" sections).</strong></p>
-<p>The symbol definitions on the pages are auto-generated from LLS annotations within the mod, making the mod "self-documenting" to an extent.</p>
+<p>The features of Epip are built on top of a lot of trial-and-error research and work on client-side scripting and UI modding.</p>
+<p>Since late 2021, the focus of development has shifted to making the internals of the mod available as libraries, aiming to provide utility, better maintainability, extendability and easy manipulation of UIs from lua.</p>
+<p>The ultimate goal is to make the mod easy for someone else to continue working on after/if I depart - EE is an overhaul built to last and be tinkered with, and I would like to honor that in my own project.</p>
+<p>This change will be a long process. There are still many features of the mod that remain to be rewritten to the new standards and methodology, or extended to provide functionality beyond what the current mod needs.</p>
+<p>Anything that is documented here is considered stable and unlikely to change drastically - <strong>any changes to these calls/systems will be mentioned in future patch notes.</strong></p>
+<p>The definitions here are auto-generated from EmmyLua annotations within the scripts (using <code>update_docs.py</code> found in the mod). Functions are tagged through <code>@meta</code> to denote tags like "Client-only", "EE-only". Declaring these at the top of the file tags all functions in the file.</p>
 <h2 id="introduction">Introduction<a class="headerlink" href="#introduction" title="Permanent link">¶</a></h2>
 <p>The mod's root table contains the following tables:</p>
 <ul>
@@ -1974,49 +2509,49 @@ There are still many features of the mod that remain to be rewritten to the new 
 <p>The scripting in Epip focuses on event-driven programming. Aside from functions, systems and features tend to implement events and hooks which allow other scripts to react to them being raised.</p>
 <p>Event listeners allow you to react to events sent from scripts. They can receive parameters and are executed in the order that they were registered.</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="c1">-- Listen for the shift key being pressed/unpressed.</span>
-<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="n">Client</span><span class="p">.</span><span class="n">Input</span><span class="p">:</span><span class="n">RegisterListener</span><span class="p">(</span><span class="s2">"SneakConesToggled"</span><span class="p">,</span> <span class="kr">function</span><span class="p">(</span><span class="n">pressed</span><span class="p">)</span>
-<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>    <span class="nb">print</span><span class="p">(</span><span class="s2">"Sneak cones toggled: "</span> <span class="o">..</span> <span class="n">pressed</span><span class="p">)</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="nv">Client</span><span class="p">.</span><span class="py">Input</span><span class="p">:</span><span class="nf">RegisterListener</span><span class="p">(</span><span class="s2">"SneakConesToggled"</span><span class="p">,</span><span class="w"> </span><span class="kr">function</span><span class="p">(</span><span class="nv">pressed</span><span class="p">)</span>
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="w">    </span><span class="nb">print</span><span class="p">(</span><span class="s2">"Sneak cones toggled: "</span><span class="w"> </span><span class="o">..</span><span class="w"> </span><span class="nv">pressed</span><span class="p">)</span>
 <a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="kr">end</span><span class="p">)</span>
 </code></pre></div>
 <p>Hooks are similar to event listeners, but are used to modify values calculated within functions. Their purpose is to allow scripts to alter the logic or output of functions. A hook is always passed a "default value" as its first parameter, which will be used if no listeners choose to act upon the event.</p>
 <p>Any script can implement events/hooks, and it's easy to add "parameters" to registering listeners as well, to filter their execution conditonally.</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="c1">-- Set opacity for Battered/Harried stack backgrounds in the health bar based on if the amount if enough to inflict a T3.</span>
-<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="n">Client</span><span class="p">.</span><span class="n">UI</span><span class="p">.</span><span class="n">EnemyHealthBar</span><span class="p">:</span><span class="n">RegisterHook</span><span class="p">(</span><span class="s2">"GetStackOpacity"</span><span class="p">,</span> <span class="kr">function</span><span class="p">(</span><span class="n">opacity</span><span class="p">,</span> <span class="n">stack</span><span class="p">,</span> <span class="n">amount</span><span class="p">)</span>
-<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>    <span class="kd">local</span> <span class="n">threshold</span> <span class="o">=</span> <span class="n">Game</span><span class="p">.</span><span class="n">Character</span><span class="p">.</span><span class="n">GetStacksNeededToInflictTier3</span><span class="p">(</span><span class="n">Client</span><span class="p">.</span><span class="n">GetCharacter</span><span class="p">())</span>
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="nv">Client</span><span class="p">.</span><span class="py">UI</span><span class="p">.</span><span class="py">EnemyHealthBar</span><span class="p">:</span><span class="nf">RegisterHook</span><span class="p">(</span><span class="s2">"GetStackOpacity"</span><span class="p">,</span><span class="w"> </span><span class="kr">function</span><span class="p">(</span><span class="nv">opacity</span><span class="p">,</span><span class="w"> </span><span class="nv">stack</span><span class="p">,</span><span class="w"> </span><span class="nv">amount</span><span class="p">)</span>
+<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="w">    </span><span class="kd">local</span><span class="w"> </span><span class="nv">threshold</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nv">Game</span><span class="p">.</span><span class="py">Character</span><span class="p">.</span><span class="nf">GetStacksNeededToInflictTier3</span><span class="p">(</span><span class="nv">Client</span><span class="p">.</span><span class="nf">GetCharacter</span><span class="p">())</span>
 <a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>
-<a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>    <span class="kr">if</span> <span class="n">amount</span> <span class="o">&gt;=</span> <span class="n">threshold</span> <span class="kr">then</span>
-<a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a>        <span class="n">opacity</span> <span class="o">=</span> <span class="mi">1</span>
-<a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a>    <span class="kr">elseif</span> <span class="n">amount</span> <span class="o">==</span> <span class="mi">0</span> <span class="kr">then</span>
-<a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a>        <span class="n">opacity</span> <span class="o">=</span> <span class="mf">0.5</span>
-<a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a>    <span class="kr">else</span>
-<a id="__codelineno-1-10" name="__codelineno-1-10" href="#__codelineno-1-10"></a>        <span class="n">opacity</span> <span class="o">=</span> <span class="mf">0.75</span>
-<a id="__codelineno-1-11" name="__codelineno-1-11" href="#__codelineno-1-11"></a>    <span class="kr">end</span>
+<a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a><span class="w">    </span><span class="kr">if</span><span class="w"> </span><span class="nv">amount</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="nv">threshold</span><span class="w"> </span><span class="kr">then</span>
+<a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a><span class="w">        </span><span class="nv">opacity</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span>
+<a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a><span class="w">    </span><span class="kr">elseif</span><span class="w"> </span><span class="nv">amount</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="kr">then</span>
+<a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a><span class="w">        </span><span class="nv">opacity</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.5</span>
+<a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a><span class="w">    </span><span class="kr">else</span>
+<a id="__codelineno-1-10" name="__codelineno-1-10" href="#__codelineno-1-10"></a><span class="w">        </span><span class="nv">opacity</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.75</span>
+<a id="__codelineno-1-11" name="__codelineno-1-11" href="#__codelineno-1-11"></a><span class="w">    </span><span class="kr">end</span>
 <a id="__codelineno-1-12" name="__codelineno-1-12" href="#__codelineno-1-12"></a>
-<a id="__codelineno-1-13" name="__codelineno-1-13" href="#__codelineno-1-13"></a>    <span class="kr">return</span> <span class="n">opacity</span>
+<a id="__codelineno-1-13" name="__codelineno-1-13" href="#__codelineno-1-13"></a><span class="w">    </span><span class="kr">return</span><span class="w"> </span><span class="nv">opacity</span>
 <a id="__codelineno-1-14" name="__codelineno-1-14" href="#__codelineno-1-14"></a><span class="kr">end</span><span class="p">)</span>
 </code></pre></div>
 <p>Hooks are not limited to changing primitives, they are often also used in UI scripts to allow for manipulation of the data that the engine is passing it, parsed into handy tables. The following example adds Critical Chance to the Examine UI.</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="c1">-- Add Critical Chance to the examine menu when its data is being updated.</span>
-<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="n">Client</span><span class="p">.</span><span class="n">UI</span><span class="p">.</span><span class="n">Examine</span><span class="p">:</span><span class="n">RegisterHook</span><span class="p">(</span><span class="s2">"Update"</span><span class="p">,</span> <span class="kr">function</span><span class="p">(</span><span class="n">examineData</span><span class="p">)</span>
-<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>    <span class="kd">local</span> <span class="n">char</span> <span class="o">=</span> <span class="n">Client</span><span class="p">.</span><span class="n">UI</span><span class="p">.</span><span class="n">Examine</span><span class="p">.</span><span class="n">GetCharacter</span><span class="p">()</span>
+<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="nv">Client</span><span class="p">.</span><span class="py">UI</span><span class="p">.</span><span class="py">Examine</span><span class="p">:</span><span class="nf">RegisterHook</span><span class="p">(</span><span class="s2">"Update"</span><span class="p">,</span><span class="w"> </span><span class="kr">function</span><span class="p">(</span><span class="nv">examineData</span><span class="p">)</span>
+<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="w">    </span><span class="kd">local</span><span class="w"> </span><span class="nv">char</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nv">Client</span><span class="p">.</span><span class="py">UI</span><span class="p">.</span><span class="py">Examine</span><span class="p">.</span><span class="nf">GetCharacter</span><span class="p">()</span>
 <a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>
-<a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a>    <span class="c1">-- Only do this for characters being examined</span>
-<a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a>    <span class="kr">if</span> <span class="n">char</span> <span class="kr">then</span>
-<a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a>        <span class="kd">local</span> <span class="n">critEntry</span> <span class="o">=</span> <span class="p">{</span>
-<a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a>            <span class="n">id</span> <span class="o">=</span> <span class="mi">9</span><span class="p">,</span>
-<a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a>            <span class="n">label</span> <span class="o">=</span> <span class="s2">"Critical Chance"</span><span class="p">,</span>
-<a id="__codelineno-2-10" name="__codelineno-2-10" href="#__codelineno-2-10"></a>            <span class="n">iconID</span> <span class="o">=</span> <span class="n">Client</span><span class="p">.</span><span class="n">UI</span><span class="p">.</span><span class="n">Examine</span><span class="p">.</span><span class="n">ICONS</span><span class="p">.</span><span class="n">CRITICAL_CHANCE</span><span class="p">,</span>
-<a id="__codelineno-2-11" name="__codelineno-2-11" href="#__codelineno-2-11"></a>            <span class="n">value</span> <span class="o">=</span> <span class="nb">string.format</span><span class="p">(</span><span class="s2">"%d%%"</span><span class="p">,</span> <span class="n">char</span><span class="p">.</span><span class="n">Stats</span><span class="p">.</span><span class="n">CriticalChance</span><span class="p">),</span>
-<a id="__codelineno-2-12" name="__codelineno-2-12" href="#__codelineno-2-12"></a>            <span class="nb">type</span> <span class="o">=</span> <span class="n">Client</span><span class="p">.</span><span class="n">UI</span><span class="p">.</span><span class="n">Examine</span><span class="p">.</span><span class="n">ENTRY_TYPES</span><span class="p">.</span><span class="n">STAT</span><span class="p">,</span>
-<a id="__codelineno-2-13" name="__codelineno-2-13" href="#__codelineno-2-13"></a>        <span class="p">}</span>
+<a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a><span class="w">    </span><span class="c1">-- Only do this for characters being examined</span>
+<a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a><span class="w">    </span><span class="kr">if</span><span class="w"> </span><span class="nv">char</span><span class="w"> </span><span class="kr">then</span>
+<a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a><span class="w">        </span><span class="kd">local</span><span class="w"> </span><span class="nv">critEntry</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a><span class="w">            </span><span class="nv">id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">9</span><span class="p">,</span>
+<a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a><span class="w">            </span><span class="nv">label</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"Critical Chance"</span><span class="p">,</span>
+<a id="__codelineno-2-10" name="__codelineno-2-10" href="#__codelineno-2-10"></a><span class="w">            </span><span class="nv">iconID</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nv">Client</span><span class="p">.</span><span class="py">UI</span><span class="p">.</span><span class="py">Examine</span><span class="p">.</span><span class="py">ICONS</span><span class="p">.</span><span class="py">CRITICAL_CHANCE</span><span class="p">,</span>
+<a id="__codelineno-2-11" name="__codelineno-2-11" href="#__codelineno-2-11"></a><span class="w">            </span><span class="nv">value</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">string.format</span><span class="p">(</span><span class="s2">"%d%%"</span><span class="p">,</span><span class="w"> </span><span class="nv">char</span><span class="p">.</span><span class="py">Stats</span><span class="p">.</span><span class="py">CriticalChance</span><span class="p">),</span>
+<a id="__codelineno-2-12" name="__codelineno-2-12" href="#__codelineno-2-12"></a><span class="w">            </span><span class="nb">type</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nv">Client</span><span class="p">.</span><span class="py">UI</span><span class="p">.</span><span class="py">Examine</span><span class="p">.</span><span class="py">ENTRY_TYPES</span><span class="p">.</span><span class="py">STAT</span><span class="p">,</span>
+<a id="__codelineno-2-13" name="__codelineno-2-13" href="#__codelineno-2-13"></a><span class="w">        </span><span class="p">}</span>
 <a id="__codelineno-2-14" name="__codelineno-2-14" href="#__codelineno-2-14"></a>
-<a id="__codelineno-2-15" name="__codelineno-2-15" href="#__codelineno-2-15"></a>        <span class="c1">-- Insert crit chance after damage</span>
-<a id="__codelineno-2-16" name="__codelineno-2-16" href="#__codelineno-2-16"></a>        <span class="kd">local</span> <span class="n">damageElement</span><span class="p">,</span><span class="n">damageIndex</span><span class="p">,</span><span class="n">damageCategory</span> <span class="o">=</span> <span class="n">examineData</span><span class="p">:</span><span class="n">GetElement</span><span class="p">(</span><span class="mi">4</span><span class="p">,</span> <span class="mi">6</span><span class="p">)</span>
+<a id="__codelineno-2-15" name="__codelineno-2-15" href="#__codelineno-2-15"></a><span class="w">        </span><span class="c1">-- Insert crit chance after damage</span>
+<a id="__codelineno-2-16" name="__codelineno-2-16" href="#__codelineno-2-16"></a><span class="w">        </span><span class="kd">local</span><span class="w"> </span><span class="nv">damageElement</span><span class="p">,</span><span class="nv">damageIndex</span><span class="p">,</span><span class="nv">damageCategory</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nv">examineData</span><span class="p">:</span><span class="nf">GetElement</span><span class="p">(</span><span class="mi">4</span><span class="p">,</span><span class="w"> </span><span class="mi">6</span><span class="p">)</span>
 <a id="__codelineno-2-17" name="__codelineno-2-17" href="#__codelineno-2-17"></a>
-<a id="__codelineno-2-18" name="__codelineno-2-18" href="#__codelineno-2-18"></a>        <span class="n">examineData</span><span class="p">:</span><span class="n">InsertElement</span><span class="p">(</span><span class="n">damageCategory</span><span class="p">.</span><span class="n">id</span><span class="p">,</span> <span class="n">critEntry</span><span class="p">,</span> <span class="n">damageIndex</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span>
-<a id="__codelineno-2-19" name="__codelineno-2-19" href="#__codelineno-2-19"></a>    <span class="kr">end</span>
+<a id="__codelineno-2-18" name="__codelineno-2-18" href="#__codelineno-2-18"></a><span class="w">        </span><span class="nv">examineData</span><span class="p">:</span><span class="nf">InsertElement</span><span class="p">(</span><span class="nv">damageCategory</span><span class="p">.</span><span class="py">id</span><span class="p">,</span><span class="w"> </span><span class="nv">critEntry</span><span class="p">,</span><span class="w"> </span><span class="nv">damageIndex</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span>
+<a id="__codelineno-2-19" name="__codelineno-2-19" href="#__codelineno-2-19"></a><span class="w">    </span><span class="kr">end</span>
 <a id="__codelineno-2-20" name="__codelineno-2-20" href="#__codelineno-2-20"></a>
-<a id="__codelineno-2-21" name="__codelineno-2-21" href="#__codelineno-2-21"></a>    <span class="kr">return</span> <span class="n">examineData</span>
+<a id="__codelineno-2-21" name="__codelineno-2-21" href="#__codelineno-2-21"></a><span class="w">    </span><span class="kr">return</span><span class="w"> </span><span class="nv">examineData</span>
 <a id="__codelineno-2-22" name="__codelineno-2-22" href="#__codelineno-2-22"></a><span class="kr">end</span><span class="p">)</span>
 </code></pre></div>
 <h3 id="aliases">Aliases<a class="headerlink" href="#aliases" title="Permanent link">¶</a></h3>
@@ -2055,28 +2590,28 @@ There are still many features of the mod that remain to be rewritten to the new 
 <a id="__codelineno-3-32" name="__codelineno-3-32" href="#__codelineno-3-32"></a>
 <a id="__codelineno-3-33" name="__codelineno-3-33" href="#__codelineno-3-33"></a><span class="c1">---@param data table[]</span>
 <a id="__codelineno-3-34" name="__codelineno-3-34" href="#__codelineno-3-34"></a><span class="c1">---@return TooltipData</span>
-<a id="__codelineno-3-35" name="__codelineno-3-35" href="#__codelineno-3-35"></a><span class="kr">function</span> <span class="nc">TooltipData</span><span class="p">:</span><span class="nf">Create</span><span class="p">(</span><span class="n">data</span><span class="p">)</span> <span class="kr">end</span>
+<a id="__codelineno-3-35" name="__codelineno-3-35" href="#__codelineno-3-35"></a><span class="kr">function</span><span class="w"> </span><span class="nc">TooltipData</span><span class="p">:</span><span class="nf">Create</span><span class="p">(</span><span class="nv">data</span><span class="p">)</span><span class="w"> </span><span class="kr">end</span>
 <a id="__codelineno-3-36" name="__codelineno-3-36" href="#__codelineno-3-36"></a>
 <a id="__codelineno-3-37" name="__codelineno-3-37" href="#__codelineno-3-37"></a><span class="c1">---@param type string</span>
 <a id="__codelineno-3-38" name="__codelineno-3-38" href="#__codelineno-3-38"></a><span class="c1">---@return table</span>
-<a id="__codelineno-3-39" name="__codelineno-3-39" href="#__codelineno-3-39"></a><span class="kr">function</span> <span class="nc">TooltipData</span><span class="p">:</span><span class="nf">GetElement</span><span class="p">(</span><span class="nb">type</span><span class="p">)</span> <span class="kr">end</span>
+<a id="__codelineno-3-39" name="__codelineno-3-39" href="#__codelineno-3-39"></a><span class="kr">function</span><span class="w"> </span><span class="nc">TooltipData</span><span class="p">:</span><span class="nf">GetElement</span><span class="p">(</span><span class="nb">type</span><span class="p">)</span><span class="w"> </span><span class="kr">end</span>
 <a id="__codelineno-3-40" name="__codelineno-3-40" href="#__codelineno-3-40"></a>
 <a id="__codelineno-3-41" name="__codelineno-3-41" href="#__codelineno-3-41"></a><span class="c1">---@param type string</span>
 <a id="__codelineno-3-42" name="__codelineno-3-42" href="#__codelineno-3-42"></a><span class="c1">---@return table[]</span>
-<a id="__codelineno-3-43" name="__codelineno-3-43" href="#__codelineno-3-43"></a><span class="kr">function</span> <span class="nc">TooltipData</span><span class="p">:</span><span class="nf">GetElements</span><span class="p">(</span><span class="nb">type</span><span class="p">)</span> <span class="kr">end</span>
+<a id="__codelineno-3-43" name="__codelineno-3-43" href="#__codelineno-3-43"></a><span class="kr">function</span><span class="w"> </span><span class="nc">TooltipData</span><span class="p">:</span><span class="nf">GetElements</span><span class="p">(</span><span class="nb">type</span><span class="p">)</span><span class="w"> </span><span class="kr">end</span>
 <a id="__codelineno-3-44" name="__codelineno-3-44" href="#__codelineno-3-44"></a>
 <a id="__codelineno-3-45" name="__codelineno-3-45" href="#__codelineno-3-45"></a><span class="c1">---@param type string</span>
-<a id="__codelineno-3-46" name="__codelineno-3-46" href="#__codelineno-3-46"></a><span class="kr">function</span> <span class="nc">TooltipData</span><span class="p">:</span><span class="nf">RemoveElements</span><span class="p">(</span><span class="nb">type</span><span class="p">)</span> <span class="kr">end</span>
+<a id="__codelineno-3-46" name="__codelineno-3-46" href="#__codelineno-3-46"></a><span class="kr">function</span><span class="w"> </span><span class="nc">TooltipData</span><span class="p">:</span><span class="nf">RemoveElements</span><span class="p">(</span><span class="nb">type</span><span class="p">)</span><span class="w"> </span><span class="kr">end</span>
 <a id="__codelineno-3-47" name="__codelineno-3-47" href="#__codelineno-3-47"></a>
 <a id="__codelineno-3-48" name="__codelineno-3-48" href="#__codelineno-3-48"></a><span class="c1">---@param type string</span>
-<a id="__codelineno-3-49" name="__codelineno-3-49" href="#__codelineno-3-49"></a><span class="kr">function</span> <span class="nc">TooltipData</span><span class="p">:</span><span class="nf">RemoveElement</span><span class="p">(</span><span class="nb">type</span><span class="p">)</span> <span class="kr">end</span>
+<a id="__codelineno-3-49" name="__codelineno-3-49" href="#__codelineno-3-49"></a><span class="kr">function</span><span class="w"> </span><span class="nc">TooltipData</span><span class="p">:</span><span class="nf">RemoveElement</span><span class="p">(</span><span class="nb">type</span><span class="p">)</span><span class="w"> </span><span class="kr">end</span>
 <a id="__codelineno-3-50" name="__codelineno-3-50" href="#__codelineno-3-50"></a>
 <a id="__codelineno-3-51" name="__codelineno-3-51" href="#__codelineno-3-51"></a><span class="c1">---@param ele table</span>
-<a id="__codelineno-3-52" name="__codelineno-3-52" href="#__codelineno-3-52"></a><span class="kr">function</span> <span class="nc">TooltipData</span><span class="p">:</span><span class="nf">AppendElement</span><span class="p">(</span><span class="n">ele</span><span class="p">)</span> <span class="kr">end</span>
+<a id="__codelineno-3-52" name="__codelineno-3-52" href="#__codelineno-3-52"></a><span class="kr">function</span><span class="w"> </span><span class="nc">TooltipData</span><span class="p">:</span><span class="nf">AppendElement</span><span class="p">(</span><span class="nv">ele</span><span class="p">)</span><span class="w"> </span><span class="kr">end</span>
 <a id="__codelineno-3-53" name="__codelineno-3-53" href="#__codelineno-3-53"></a>
 <a id="__codelineno-3-54" name="__codelineno-3-54" href="#__codelineno-3-54"></a><span class="c1">---@param ele table</span>
 <a id="__codelineno-3-55" name="__codelineno-3-55" href="#__codelineno-3-55"></a><span class="c1">---@param appendAfter table</span>
-<a id="__codelineno-3-56" name="__codelineno-3-56" href="#__codelineno-3-56"></a><span class="kr">function</span> <span class="nc">TooltipData</span><span class="p">:</span><span class="nf">AppendElementAfter</span><span class="p">(</span><span class="n">ele</span><span class="p">,</span> <span class="n">appendAfter</span><span class="p">)</span> <span class="kr">end</span>
+<a id="__codelineno-3-56" name="__codelineno-3-56" href="#__codelineno-3-56"></a><span class="kr">function</span><span class="w"> </span><span class="nc">TooltipData</span><span class="p">:</span><span class="nf">AppendElementAfter</span><span class="p">(</span><span class="nv">ele</span><span class="p">,</span><span class="w"> </span><span class="nv">appendAfter</span><span class="p">)</span><span class="w"> </span><span class="kr">end</span>
 </code></pre></div></div>
 
 
@@ -2129,10 +2664,13 @@ There are still many features of the mod that remain to be rewritten to the new 
     </div>
     
     
-    <script id="__config" type="application/json">{"base": "..", "features": [], "search": "../assets/javascripts/workers/search.b8dbb3d2.min.js", "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}}</script>
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": [], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
-      <script src="../assets/javascripts/bundle.fe8b6f2b.min.js"></script>
+      <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
         <script src="../js/extra.js"></script>
       
