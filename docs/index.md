@@ -44,7 +44,7 @@ Translators:
 - Ainsky & HeiMao: Simplified Chinese
 - Drayander & Farandole: French
 - Nektun: Polish
-- AquaVXI: Spanish (partial)
+- Anacronica & AquaVXI: Spanish
 </details>
 
 ## Features
